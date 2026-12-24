@@ -1,0 +1,35 @@
+{
+  "eos_id": "eos39co",
+  "slug": "unimol-representation",
+  "task": "Representation",
+  "subtask": "Featurization",
+  "status": "pointers_only",
+  "caveat": "The pretraining file mixes ZINC15, ChEMBL and a commercial compound database. Its Readme names no source per molecule and no licence, so check the terms of each source before reusing the structures.",
+  "licence_note": "The authors' file has no licence statement of its own; the Uni-Mol repository is MIT, which covers the code. The structures come from ZINC15, ChEMBL and a commercial database. The October 2026 record listed the ChEMBL portion separately, as CC-BY-SA-3.0 (https://chembl.gitbook.io/chembl-interface-documentation/about).",
+  "label_origin": "none",
+  "negatives": "none",
+  "training_subset": "none",
+  "data_match": "none",
+  "libraries": [
+    {
+      "name": "unimol-molecular-pretraining",
+      "status": "pointer",
+      "dataset_role": "self-supervised-pretraining",
+      "dataset": "Uni-Mol molecular pretraining set (Zhou et al., 2022; file ligands.tar.gz, June 2022): molecules from ZINC15, ChEMBL and a commercial database, releases not stated",
+      "n_compounds": 19000000,
+      "reason_code": "too_large",
+      "reason": "123.2 GB compressed (114.76 GB in the authors' README, which counts in GiB). It holds about 209 million RDKit conformations, 11 per molecule. The same archive has the list of SMILES (clean_smi.csv.gz), according to its Readme.",
+      "dataset_url": "https://github.com/deepmodeling/Uni-Mol/tree/main/unimol",
+      "data_license": "NOASSERTION",
+      "data_license_basis": "unrecorded",
+      "evidence": "Weights: mol_pre_all_h_220816.pt in the packaged model has the same CRC-32 (df937fe5) and size as the authors' file on Hugging Face (dptech/Uni-Mol-Models); model/framework/code/main.py loads it with remove_hs=False. Data: Readme.txt inside ligands.tar.gz ('the data we used in the molecular pre-training') and the data table of the Uni-Mol README. Sources: Table 1 of the Uni-Mol2 paper by the same group (arXiv 2406.14969).",
+      "confidence": "high",
+      "note": "Direct link: https://bioos-hermite-beijing.tos-cn-beijing.volces.com/unimol_data/pretrain/ligands.tar.gz. The Readme gives 18.9 million training and 100,000 validation molecules; counts are rounded. The weights are Uni-Mol v1 with all hydrogens. The authors do not name the checkpoint each file trained, so the link between this file and the all-hydrogen weights is most likely, not confirmed (open question in Uni-Mol issue 376). There are no labels: the model restores masked atoms and noised 3D coordinates. The pocket pretraining set belongs to other weights and is not used here."
+    }
+  ],
+  "migration": {
+    "from": "October 2026 collection record (README and provenance.csv)",
+    "collected": "October 2026",
+    "converted": "2026-12-24"
+  }
+}
